@@ -5,23 +5,27 @@ content is public-facing copy: plain words, American English, nothing private.
 
 ## Commands
 
-There is no build or test suite. The numbers in the README are rewritten by a daily
-workflow:
+There is no build or test suite. Only the values between the `ce-apps`, `npm-dl`,
+`jira` and `checked` markers are rewritten by a daily workflow. Every other number in the
+README (for example years of experience) is kept by hand:
 
 ```bash
 python3 scripts/refresh-readme.py   # rewrites the generated spans; needs network
 ```
 
 Run it before saying a change to the script works, and show the real output. If it
-cannot reach a source it must fail and leave the old value, not write a guess.
+cannot read the app count or the download count it fails and leaves the README as it
+was, not a guess. The Jira count is optional: without its credentials the sentence is
+written without a number.
 
 ## Rules
 
 - Never hand-edit text between `<!--auto:...-->` and `<!--/auto-->` markers. The
   workflow `.github/workflows/refresh-readme.yml` owns it.
 - A number needs a checkable source. If there is none, leave the number out.
-- Everything in this repo is public. No addresses, logins, keys or tokens, and no
-  private product or customer details.
+- Everything in this repo is public. Add no new addresses, logins, keys or tokens, and
+  no private product or customer details. The public contact links already in
+  `README.md` stay as they are.
 - Workflow secrets live in the repository settings. Never write one into a file.
 - Keep the page light and plain. No hype, no claims that cannot be checked.
 
